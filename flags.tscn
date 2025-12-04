@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://5c5ejvhj5vhy"]
+
+[ext_resource type="Texture2D" uid="uid://dqeb1n12jhcvb" path="res://Assets/Flags.png" id="1_rjfas"]
+[ext_resource type="Script" uid="uid://b2gc3etgux38k" path="res://flags.gd" id="2_b8syc"]
+[ext_resource type="AudioStream" uid="uid://co288wcotj6je" path="res://Assets/level-win-6416.mp3" id="3_ec8m2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8syc"]
+atlas = ExtResource("1_rjfas")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ec8m2"]
+atlas = ExtResource("1_rjfas")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otsmb"]
+atlas = ExtResource("1_rjfas")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rb2yt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8syc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ec8m2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otsmb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rjfas"]
+radius = 2.0
+height = 18.0
+
+[node name="Flags" type="AnimatedSprite2D"]
+position = Vector2(53.5, 69.168)
+scale = Vector2(2.140625, 2.24475)
+sprite_frames = SubResource("SpriteFrames_rb2yt")
+autoplay = "default"
+frame_progress = 0.38549316
+script = ExtResource("2_b8syc")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1, 6)
+shape = SubResource("CapsuleShape2D_rjfas")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+scale = Vector2(0.9999997, 1)
+stream = ExtResource("3_ec8m2")
+volume_db = 15.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

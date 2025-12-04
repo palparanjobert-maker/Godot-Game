@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bf261pifm3tgy"
+path="res://.godot/imported/bar-increase-cartoon-funny-jump-384919 (1).mp3-5c2fc6a2b56368ad514a86890bc06597.mp3str"
+
+[deps]
+
+source_file="res://Assets/bar-increase-cartoon-funny-jump-384919 (1).mp3"
+dest_files=["res://.godot/imported/bar-increase-cartoon-funny-jump-384919 (1).mp3-5c2fc6a2b56368ad514a86890bc06597.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

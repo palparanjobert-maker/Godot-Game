@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d1sghfkjssy0m"]
+
+[node name="AudioController" type="Node"]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+
+[node name="Jump" type="AudioStreamPlayer" parent="."]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]

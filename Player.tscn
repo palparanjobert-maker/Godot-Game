@@ -1,0 +1,140 @@
+[gd_scene load_steps=21 format=3 uid="uid://dg7t7mwg5jdh4"]
+
+[ext_resource type="Script" uid="uid://cjrlmeicnfg5a" path="res://character_body_2d.gd" id="1_3eeal"]
+[ext_resource type="Texture2D" uid="uid://dlinrltq4cjui" path="res://Assets/Philippine looper Idle.png" id="2_mud5u"]
+[ext_resource type="Texture2D" uid="uid://c8woymdp5kwei" path="res://Assets/pixil-frame-0 (6).png" id="3_jvxg0"]
+[ext_resource type="Texture2D" uid="uid://dst46pydsosyy" path="res://Assets/Jump.png" id="3_mud5u"]
+[ext_resource type="AudioStream" uid="uid://bf261pifm3tgy" path="res://Assets/bar-increase-cartoon-funny-jump-384919 (1).mp3" id="5_fvocf"]
+[ext_resource type="AudioStream" uid="uid://cooympneddf5l" path="res://Assets/running-on-concrete-268478.mp3" id="6_pmp2f"]
+[ext_resource type="AudioStream" uid="uid://ckd1vxfwq1jjv" path="res://man-falling-to-death-350144.mp3" id="7_3pik8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvocf"]
+atlas = ExtResource("2_mud5u")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmp2f"]
+atlas = ExtResource("2_mud5u")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_inyuv"]
+atlas = ExtResource("3_mud5u")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvxg0"]
+atlas = ExtResource("3_jvxg0")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mud5u"]
+atlas = ExtResource("3_jvxg0")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3pik8"]
+atlas = ExtResource("3_jvxg0")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adgam"]
+atlas = ExtResource("3_jvxg0")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g1hv4"]
+atlas = ExtResource("3_jvxg0")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_liw1m"]
+atlas = ExtResource("3_jvxg0")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jriwm"]
+atlas = ExtResource("3_jvxg0")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dww1"]
+atlas = ExtResource("3_jvxg0")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ats5w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvocf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmp2f")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_inyuv")
+}],
+"loop": true,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvxg0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mud5u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3pik8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adgam")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g1hv4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_liw1m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jriwm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dww1")
+}],
+"loop": true,
+"name": &"Run",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mud5u"]
+size = Vector2(71.05337, 149.87762)
+
+[node name="CharacterBody2D" type="CharacterBody2D" groups=["player"]]
+texture_filter = 1
+collision_layer = 2
+script = ExtResource("1_3eeal")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(628, 322.00003)
+rotation = 0.0017415956
+scale = Vector2(0.89762306, 0.83222127)
+sprite_frames = SubResource("SpriteFrames_ats5w")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+texture_filter = 1
+position = Vector2(620.1477, 330.65567)
+rotation = -0.040384013
+scale = Vector2(0.1, 0.1)
+shape = SubResource("RectangleShape2D_mud5u")
+one_way_collision = true
+one_way_collision_margin = 0.0
+
+[node name="sfx_jump" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_fvocf")
+volume_db = 10.0
+
+[node name="sfx_running" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_pmp2f")
+volume_db = 5.0
+
+[node name="sfx_fall" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_3pik8")

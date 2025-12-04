@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://dvv2s4bnp4htm"]
+
+[ext_resource type="Texture2D" uid="uid://cbjii1ujubhlu" path="res://Assets/4985393.jpg" id="1_6te4m"]
+[ext_resource type="FontFile" uid="uid://bw5mmmf5g18t8" path="res://Assets/SuperPixel-m2L8j.ttf" id="1_wlenf"]
+[ext_resource type="AudioStream" uid="uid://co288wcotj6je" path="res://Assets/level-win-6416.mp3" id="3_hv0sl"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6te4m"]
+texture = ExtResource("1_6te4m")
+
+[node name="game completed" type="Node"]
+
+[node name="Panel" type="Panel" parent="."]
+modulate = Color(0.55815613, 0.55815613, 0.55815613, 1)
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_6te4m")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 94.0
+offset_top = 120.0
+offset_right = 1245.0
+offset_bottom = 282.0
+theme_override_colors/font_color = Color(0.6261257, 0.6261257, 0, 0.8666667)
+theme_override_colors/font_shadow_color = Color(0.1348296, 0.12536499, 0.10484502, 1)
+theme_override_constants/shadow_offset_x = 8
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 15
+theme_override_constants/shadow_outline_size = 7
+theme_override_fonts/font = ExtResource("1_wlenf")
+theme_override_font_sizes/font_size = 80
+text = "Game Completed"
+
+[node name="Label2" type="Label" parent="."]
+modulate = Color(11.963982, 11.963982, 11.963982, 0.68235296)
+texture_filter = 1
+offset_left = -26.0
+offset_top = 274.0
+offset_right = 1125.0
+offset_bottom = 436.0
+theme_override_colors/font_color = Color(0.025936892, 0.060619496, 0.17529911, 0.8235294)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("1_wlenf")
+theme_override_font_sizes/font_size = 60
+text = "Congratulations"
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_hv0sl")

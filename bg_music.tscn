@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bh8icwixrnt6p"]
+
+[ext_resource type="AudioStream" uid="uid://dnkjauo8nwk8o" path="res://Assets/level-iv-short-339693.mp3" id="1_p1osb"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer"]
+stream = ExtResource("1_p1osb")
+volume_db = -11.916
+autoplay = true
+bus = &"Music"

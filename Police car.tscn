@@ -1,0 +1,90 @@
+[gd_scene load_steps=13 format=3 uid="uid://cwvlnu4mq5nto"]
+
+[ext_resource type="Script" uid="uid://qgv2xf1k4cya" path="res://police_car.gd" id="1_fdvtg"]
+[ext_resource type="Texture2D" uid="uid://n4ytgq0pturw" path="res://Assets/police_car-removebg-preview.png" id="2_oyomt"]
+[ext_resource type="PackedScene" uid="uid://ct4s11ne2xpf6" path="res://killzone.tscn" id="2_sjgo0"]
+[ext_resource type="AudioStream" uid="uid://bh6s6bwgnaoym" path="res://Assets/police-6007.mp3" id="4_4fuo7"]
+[ext_resource type="Script" uid="uid://cdeafdtx4rksy" path="res://Scene/area_2d.gd" id="5_17en1"]
+[ext_resource type="Texture2D" uid="uid://chcmfbxx2otbv" path="res://Assets/platforms.png" id="6_0agfy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fuo7"]
+atlas = ExtResource("2_oyomt")
+region = Rect2(150, 340, 66, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27fs5"]
+atlas = ExtResource("2_oyomt")
+region = Rect2(216, 340, 66, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17en1"]
+atlas = ExtResource("2_oyomt")
+region = Rect2(282, 340, 66, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0agfy"]
+atlas = ExtResource("2_oyomt")
+region = Rect2(348, 340, 66, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_18jes"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fuo7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_27fs5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17en1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0agfy")
+}],
+"loop": true,
+"name": &"Running",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18jes"]
+size = Vector2(14, 5)
+
+[node name="Police car" type="Node2D" groups=["player"]]
+script = ExtResource("1_fdvtg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(47, 75)
+sprite_frames = SubResource("SpriteFrames_18jes")
+animation = &"Running"
+autoplay = "Running"
+
+[node name="killzone" parent="." instance=ExtResource("2_sjgo0")]
+texture_filter = 1
+position = Vector2(-49, 11)
+
+[node name="RaycastRight" type="RayCast2D" parent="."]
+position = Vector2(61.999992, 76)
+rotation = -0.02861306
+target_position = Vector2(21.991009, 0.62940216)
+
+[node name="RaycastLeft" type="RayCast2D" parent="."]
+position = Vector2(61.999992, 76)
+rotation = 3.1107733
+target_position = Vector2(50.944958, 2.5710602)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_4fuo7")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(27, -58)
+script = ExtResource("5_17en1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+texture_filter = 1
+position = Vector2(593, 485)
+texture = ExtResource("6_0agfy")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(592, 483.5)
+shape = SubResource("RectangleShape2D_18jes")
+
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
